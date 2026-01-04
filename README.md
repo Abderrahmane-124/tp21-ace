@@ -12,30 +12,6 @@ Le projet est composé de 3 modules principaux :
 | **service-client** | `8081` | Micro-service de gestion des clients (Persistance MySQL) |
 | **service-car** | `8082` | Micro-service de gestion des voitures (Communication via WebClient) |
 
-### Diagramme de Communication
-
-```mermaid
-graph TB
-    subgraph Infrastructure
-        ES[Eureka Server :8761]
-    end
-    
-    subgraph Services
-        SC[service-client :8081]
-        CAR[service-car :8082]
-    end
-    
-    subgraph Données
-        DB1[(MySQL: clientservicedb)]
-        DB2[(MySQL: carservicedb)]
-    end
-    
-    SC -->|S'enregistre| ES
-    CAR -->|S'enregistre| ES
-    CAR -->|Appel HTTP (WebClient)| SC
-    SC --> DB1
-    CAR --> DB2
-```
 
 ## 🛠️ Prérequis
 
